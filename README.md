@@ -11,9 +11,9 @@
 GillaMods native menu (libgillamenu) injected directly into the game APK. The ImGui mod menu renders as a Vulkan overlay in-game. Features include fly, speed, long arms, jump power, boost, soundboard, prefab spawning, and more.
 
 ### Install
-1. Uninstall original Gilla
-2. Install GUT-Gilla-modmenu.apk
-3. Launch and play. The mod menu should appear as an overlay.
+1. **Uninstall** original Gilla completely (Settings > Apps > Gilla > Uninstall)
+2. Install GUT-Gilla-modmenu.apk via SideQuest or adb
+3. Launch and play. The mod menu loads ~10 seconds after game start (delayed to let Unity initialize).
 
 ---
 
@@ -57,9 +57,12 @@ Open the kiosk and look for:
 - **BadgePredarex** - Pred Badge
 
 ## Install
-1. Uninstall original Orion Drift
-2. Install GUT-OrionDrift-v11.apk
-3. Launch and play
-4. Open kiosk to equip ODC Trophy / PredaRex / any cosmetic
+1. **Uninstall** original Orion Drift completely (Settings > Apps > Orion Drift > Uninstall)
+2. If you have an older GUT version installed, uninstall that too
+3. Install GUT-OrionDrift-v11.apk via SideQuest or adb
+4. Launch and play
+5. Open kiosk to equip ODC Trophy / PredaRex / any cosmetic
 
 No OBB patcher needed. Original OBB stays as-is.
+
+**"Not installed" error?** Make sure you fully uninstalled the original game first. The signing key is different so you can't install over the original.
