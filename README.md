@@ -1,28 +1,35 @@
 # GUT Releases - Orion Drift
 
 ## Files
-- **GUT-OrionDrift-v2.apk** - Patched Orion Drift with AxPakIntegrity bypass (Frida gadget)
+- **GUT-OrionDrift-v3.apk** - Patched Orion Drift with bypass + all cosmetics + max driftium
 
-## Install (bypass only, no mod paks)
+## Install
 
 1. Uninstall the original Orion Drift
-2. Install **GUT-OrionDrift-v2.apk** via SideQuest/ADB
+2. Install **GUT-OrionDrift-v3.apk** via SideQuest/ADB
 3. Launch Orion Drift
 
-The bypass disables AxPakIntegrity signature enforcement so the game loads without integrity checks. This is the foundation for future mod pak injection.
+No OBB patcher needed. The mods work through native function patching at runtime.
 
-## What's Included
+## What's Included (v3)
 
-### Bypass (v2)
-- Disables AxPakIntegrity signature enforcement
+### AxPakIntegrity Bypass
+- Disables pak signature enforcement
 - Corrupts integrity check strings at known binary offsets
 - Nulls data pointers to enforcement strings
-- Lightweight: no runtime memory scanning
 
-## Status
-- Bypass: working
-- Mod paks: need rebuilding for version 101077954 (old version 96906324 paks cause infinite loading)
-- OBB patcher: removed until compatible mod paks are ready
+### All Cosmetics Unlocked
+- Patches GetIsItemOwnedLuau native exec to always return true
+- Every cosmetic item shows as owned
+
+### Max Driftium (999999)
+- Patches GetItemQuantityOwnedLuau and GetItemQuantityById native execs
+- Returns 999999 for all item quantity checks
+- Driftium (HardCurrency) shows max balance
+
+### How It Works
+All mods are applied through the Frida gadget script at runtime when libUnreal.so loads. The script patches ARM64 machine code at known offsets in the native exec functions from the UE5 reflection registrar table. No mod pak files needed.
 
 ## Package Info
 - Game package: `com.AnotherAxiom.A2`
+- Game version: 101077954
