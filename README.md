@@ -1,28 +1,51 @@
 # GUT Releases - Orion Drift
 
 ## Files
-- **GUT-OrionDrift-v10.apk** - Patched game APK (14 patches)
+- **GUT-OrionDrift-v11.apk** - Patched game APK (22 patches)
 
-## What's Patched (v10)
+## What's Patched (v11)
 
 ### Integrity Bypass (6 patches)
-- AxPakIntegrityModule string corruption (UTF-16 and ASCII)
+- AxPakIntegrityModule string corruption
 - Prevents infinite loading from pak integrity checks
 
-### Ownership/Quantity (7 patches)
-- GetIsItemOwnedLuau returns true (Luau callback + UFunction exec)
-- GetItemQuantityById returns 999999 (Luau callback + UFunction exec)
-- GetItemQuantityOwnedLuau returns 999999 (Luau callback + UFunction exec)
+### All Cosmetics Owned (8 patches)
+- GetIsItemOwnedLuau returns true (Luau + UFunction exec)
+- GetItemQuantityById returns 999999 (Luau + UFunction exec)
+- GetItemQuantityOwnedLuau returns 999999 (Luau + UFunction exec)
 - BoostEconomyEnabled returns true
+- **All items appear as owned in the kiosk: ODC Trophy, PredaRex set, everything**
 
-### v10 Fixes (vs v9)
-- FIXED: Removed patch that accidentally broke SetItemQuantityById (inventory population)
-- ADDED: UFunction exec thunk patches for Blueprint kiosk callers
-- ADDED: GetItemQuantityOwnedLuau Luau callback patch (was missing)
+### Server Restriction Blocks (5 patches) [NEW in v11]
+- Client_SetItemsRestrictedLuau NOP (server can't restrict items)
+- Client_SetBoostEconomyEnabledLuau NOP (server can't disable boost)
+- Client_SetHeartCoreLockedLuau NOP (server can't lock heart core)
+
+### Personal Bubble Disable (2 patches) [NEW in v11]
+- SetForceDisablePersonalBubbleLuau forced true (Luau + exec)
+- No collision barrier between players
+
+### Speed Boost (1 patch) [NEW in v11]
+- SetMaxSpeed Luau callback: speed parameter overridden to ~961
+- Boost should feel significantly faster
+
+## Cosmetic IDs to Equip
+Open the kiosk and look for:
+- **WieldableODCTrophyS1** - ODC Winner Trophy
+- **WearableHelmetPredaRex** - Pred Helmet
+- **WearableShoulderPredaRex** - Pred Shoulders
+- **WearableArmsPredaRex** - Pred Arms
+- **WearableChestPredaRex** - Pred Chest
+- **WieldablePredaRexWaterGun** - Pred Water Gun
+- **EyesBlinkPredaRex** - Pred Eyes
+- **ColorPresetPredarex** - Pred Color
+- **PatternPredaRex** - Pred Pattern
+- **BadgePredarex** - Pred Badge
 
 ## Install
 1. Uninstall original Orion Drift
-2. Install GUT-OrionDrift-v10.apk
+2. Install GUT-OrionDrift-v11.apk
 3. Launch and play
+4. Open kiosk to equip ODC Trophy / PredaRex / any cosmetic
 
 No OBB patcher needed. Original OBB stays as-is.
