@@ -1,23 +1,17 @@
 # GUT Releases - Orion Drift
 
-## Orion Drift Modding Kit
+## Files
+- **GUT-OrionDrift-v2.apk** - Patched Orion Drift with AxPakIntegrity bypass
+- **GUT-OBB-Patcher.apk** - OBB Patcher (MeiMei Client + insnared cosmetics paks)
 
-### Files
-- **GUT-OrionDrift-v1.apk** - Patched Orion Drift with AxPakIntegrity bypass (Frida gadget)
-- **GUT-OBB-Patcher.apk** - OBB Patcher that injects MeiMei Client + insnared cosmetics mod paks
+## Install Order (IMPORTANT)
+1. Keep the ORIGINAL Orion Drift installed
+2. Install and run GUT-OBB-Patcher.apk (patches the OBB while original is still there)
+3. Uninstall original Orion Drift
+4. Install GUT-OrionDrift-v2.apk
+5. Launch
 
-### How to use
-1. Install GUT-OBB-Patcher.apk on your Quest
-2. Run it - it patches the Orion Drift OBB with mod pak files
-3. Uninstall the original Orion Drift
-4. Install GUT-OrionDrift-v1.apk
-5. Launch the game - mods should load with integrity check bypassed
-
-### Included Mods
-- **MeiMei Client v3** - Hand menu with movement, teleport, platforms, addons, terminal
-- **insnared cosmetics v0.2.2** - Kiosk unlocker with 1178 cosmetic IDs
-
-### Notes
-- Every Ending mod paks not included (need to be built from source or downloaded separately)
-- The integrity bypass targets AxPakIntegrityModule which checks pak signatures
-- Bypass log at /data/data/com.AnotherAxiom.A2/files/gut_od.log
+## Notes
+- v2 bypass is lightweight (no heavy memory scanning that caused infinite loading in v1)
+- Mod paks may need updating if the game version has changed since they were built
+- Bypass log: /data/data/com.AnotherAxiom.A2/files/gut_od.log
