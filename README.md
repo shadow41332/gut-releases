@@ -1,29 +1,29 @@
 # GUT Releases - Orion Drift
 
-## GUT-OrionDrift-v9.apk
-No-root patched Orion Drift for Meta Quest.
+## Files
+- **GUT-OrionDrift-v9.apk** - Patched game APK (12 binary patches)
+- **GUT-OBBPatcher-v3.apk** - OBB patcher (injects InsCosmetics into OBB)
 
-**12 patches applied directly to libUnreal.so:**
+## Install Steps
+1. Uninstall the original Orion Drift
+2. Install **GUT-OrionDrift-v9.apk**
+3. Copy the ORIGINAL 2.59 GB OBB to `Android/obb/com.AnotherAxiom.A2/`
+4. Install and run **GUT-OBBPatcher-v3.apk**
+5. The patcher will inject InsCosmetics pak files into the OBB
+6. Launch Orion Drift
 
-### Integrity Bypass (6 patches)
-- AxPakIntegrity enforcement string corruption (UTF-16 x4)
-- integrity_check / IntegrityCk string corruption (ASCII x2)
-- Prevents the pak integrity module from blocking game load
+## What the patches do
 
-### Cosmetics & Currency (3 patches)
-- **GetIsItemOwnedLuau** -> always returns true (all cosmetics unlocked)
-- **GetItemQuantityOwnedLuau** -> returns 999999 (max driftium)
-- **GetItemQuantityById** -> returns 999999
+### APK patches (v9):
+- 6x AxPakIntegrity string corruption (bypass integrity checks)
+- GetIsItemOwnedLuau: always returns true
+- GetItemQuantityOwnedLuau: returns 999999
+- GetItemQuantityById: returns 999999
+- SetBoostEconomyEnabledLuau: always enabled
+- SetItemsRestrictedLuau: NOP (unrestricted)
+- SetHeartCoreLockedLuau: NOP (unlocked)
 
-### Gameplay (3 patches - NEW in v9)
-- **SetBoostEconomyEnabledLuau** -> always returns true (boost economy always on)
-- **SetItemsRestrictedLuau** -> NOP (items can never be restricted)
-- **SetHeartCoreLockedLuau** -> NOP (heart core stays unlocked)
-
-## Install
-1. Uninstall original Orion Drift if installed
-2. Install GUT-OrionDrift-v9.apk via SideQuest or adb
-3. Copy the ORIGINAL OBB (2.59 GB) to `Android/obb/com.AnotherAxiom.A2/`
-4. Launch the game
-
-**Important:** Use the ORIGINAL unmodified OBB. Do NOT remove the .sig file.
+### OBB patches (v3):
+- Injects InsCosmetics v0.2.2 (kiosk unlocker, 1178 cosmetic IDs)
+- Replaces WBP_CosmeticsUI and WBP_Customization widget blueprints
+- Removes .sig file and unused content to free space
