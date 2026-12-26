@@ -1,7 +1,21 @@
-# GUT Releases - Orion Drift
+# GUT Releases
 
 ## Files
-- **GUT-OrionDrift-v11.apk** - Patched game APK (22 patches)
+- **GUT-Gilla-modmenu.apk** - Gilla with GillaMods menu injected (in-game ImGui overlay)
+- **GUT-OrionDrift-v11.apk** - Orion Drift patched APK (22 patches)
+
+---
+
+## Gilla ModMenu
+
+GillaMods native menu (libgillamenu) injected directly into the game APK. The ImGui mod menu renders as a Vulkan overlay in-game. Features include fly, speed, long arms, jump power, boost, soundboard, prefab spawning, and more.
+
+### Install
+1. Uninstall original Gilla
+2. Install GUT-Gilla-modmenu.apk
+3. Launch and play. The mod menu should appear as an overlay.
+
+---
 
 ## What's Patched (v11)
 
