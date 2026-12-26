@@ -1,29 +1,28 @@
 # GUT Releases - Orion Drift
 
 ## Files
-- **GUT-OrionDrift-v9.apk** - Patched game APK (12 binary patches)
-- **GUT-OBBPatcher-v3.apk** - OBB patcher (injects InsCosmetics into OBB)
+- **GUT-OrionDrift-v10.apk** - Patched game APK (14 patches)
 
-## Install Steps
-1. Uninstall the original Orion Drift
-2. Install **GUT-OrionDrift-v9.apk**
-3. Copy the ORIGINAL 2.59 GB OBB to `Android/obb/com.AnotherAxiom.A2/`
-4. Install and run **GUT-OBBPatcher-v3.apk**
-5. The patcher will inject InsCosmetics pak files into the OBB
-6. Launch Orion Drift
+## What's Patched (v10)
 
-## What the patches do
+### Integrity Bypass (6 patches)
+- AxPakIntegrityModule string corruption (UTF-16 and ASCII)
+- Prevents infinite loading from pak integrity checks
 
-### APK patches (v9):
-- 6x AxPakIntegrity string corruption (bypass integrity checks)
-- GetIsItemOwnedLuau: always returns true
-- GetItemQuantityOwnedLuau: returns 999999
-- GetItemQuantityById: returns 999999
-- SetBoostEconomyEnabledLuau: always enabled
-- SetItemsRestrictedLuau: NOP (unrestricted)
-- SetHeartCoreLockedLuau: NOP (unlocked)
+### Ownership/Quantity (7 patches)
+- GetIsItemOwnedLuau returns true (Luau callback + UFunction exec)
+- GetItemQuantityById returns 999999 (Luau callback + UFunction exec)
+- GetItemQuantityOwnedLuau returns 999999 (Luau callback + UFunction exec)
+- BoostEconomyEnabled returns true
 
-### OBB patches (v3):
-- Injects InsCosmetics v0.2.2 (kiosk unlocker, 1178 cosmetic IDs)
-- Replaces WBP_CosmeticsUI and WBP_Customization widget blueprints
-- Removes .sig file and unused content to free space
+### v10 Fixes (vs v9)
+- FIXED: Removed patch that accidentally broke SetItemQuantityById (inventory population)
+- ADDED: UFunction exec thunk patches for Blueprint kiosk callers
+- ADDED: GetItemQuantityOwnedLuau Luau callback patch (was missing)
+
+## Install
+1. Uninstall original Orion Drift
+2. Install GUT-OrionDrift-v10.apk
+3. Launch and play
+
+No OBB patcher needed. Original OBB stays as-is.
